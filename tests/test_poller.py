@@ -260,3 +260,11 @@ def test_difference_counts_only_if_it_lasts(world: World) -> None:
     )
     world.poller().poll()
     assert world.store.journal.check.mismatches == ()  # type: ignore[union-attr]
+
+
+def test_the_same_aggregate_is_downloaded_once(world: World) -> None:
+    world.jma.publish(AGGREGATE, feed=jma.REGULAR, at=datetime(2027, 1, 1, 4, 41, 4, tzinfo=UTC))
+    world.poll()
+    for _ in range(15):  # the next one is late
+        world.poll(minutes=1)
+    assert sum("VPWS50" in url for url in world.jma.fetched) == 1

@@ -211,7 +211,8 @@ class Poller:
             if not entries:
                 return
             newest = max(entries, key=lambda e: e.updated)
-            if last and newest.updated <= last:
+            # The time in the feed is when it was sent, a minute or so after the time it stands for.
+            if last and newest.updated < last + AGGREGATE_EVERY:
                 return
             xml = self.source.telegram(newest.url)
             batch.aggregate = parse(newest.id, xml)

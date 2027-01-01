@@ -1,7 +1,7 @@
 """Reads the public data of the Japan Meteorological Agency.
 
 Terms (https://xml.kishou.go.jp/xmlpull.html): no registration, at most 10 GB a day, and polling
-should use conditional requests. A day of this service is about 0.1 GB, see README.md.
+should use conditional requests. A day of this service is less than 0.1 GB, see docs/cost.md.
 """
 
 from __future__ import annotations
