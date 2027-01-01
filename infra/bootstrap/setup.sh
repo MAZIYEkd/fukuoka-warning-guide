@@ -3,8 +3,8 @@
 #
 #   infra/bootstrap/setup.sh PROJECT_ID
 #
-# The project should be a new one that holds nothing else, with billing enabled. Running the script
-# again does no harm. It creates no key: GitHub Actions proves with a token of its own that a run
+# If there is no project with this id, the script creates it and connects it to your billing
+# account. Use one that holds nothing else. Running the script again does no harm. It creates no key: GitHub Actions proves with a token of its own that a run
 # belongs to the main branch of this repository, and may then act as the "deploy" account.
 set -euo pipefail
 
@@ -28,7 +28,18 @@ retry() {
   return 1
 }
 
+step "Project"
+exists gcloud projects describe "$project" || gcloud projects create "$project" --name="Warning guide"
 gcloud config set project "$project" --quiet
+if [[ $(gcloud billing projects describe "$project" --format='value(billingEnabled)') != True ]]; then
+  mapfile -t accounts < <(gcloud billing accounts list --filter=open=true --format='value(name.basename())')
+  if ((${#accounts[@]} != 1)); then
+    echo "Found ${#accounts[@]} open billing accounts. Connect one to $project, then run this again:" >&2
+    echo "https://console.cloud.google.com/billing/linkedaccount?project=$project" >&2
+    exit 1
+  fi
+  gcloud billing projects link "$project" --billing-account="${accounts[0]}"
+fi
 number=$(gcloud projects describe "$project" --format='value(projectNumber)')
 
 step "APIs"

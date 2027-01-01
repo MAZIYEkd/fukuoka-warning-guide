@@ -90,9 +90,9 @@ It was a quiet week in winter. Only 19 of these telegrams were about rain, lands
 
 ## Deploy it
 
-You need a new Google Cloud project with billing, used for nothing else.
+You need a Google Cloud account with one billing account.
 
-1. Open [Cloud Shell](https://shell.cloud.google.com), clone this repository and run `infra/bootstrap/setup.sh PROJECT_ID`. It enables the APIs, creates the service accounts, the sign-in for GitHub, the bucket for the Terraform state, the image repository and a budget.
+1. Open [Cloud Shell](https://shell.cloud.google.com), clone this repository and run `infra/bootstrap/setup.sh PROJECT_ID` with an id nobody has used yet. It creates the project, connects it to billing, enables the APIs, creates the service accounts, the sign-in for GitHub, the bucket for the Terraform state, the image repository and a budget.
 2. Store the two values it prints as repository variables in GitHub: `GCP_PROJECT_ID` and `GCP_PROJECT_NUMBER`. They are not secret.
 3. If you want mail when the data is old, add a repository secret `ALERT_EMAIL`.
 4. Start the "Deploy" workflow, or push to `main`. It runs the checks, builds the image, applies `infra/` and waits until `/health` answers 200.
