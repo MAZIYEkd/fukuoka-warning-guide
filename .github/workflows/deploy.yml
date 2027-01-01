@@ -1,0 +1,80 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  not-configured:
+    if: vars.GCP_PROJECT_ID == '' || vars.GCP_PROJECT_NUMBER == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: |
+          text="The repository variables GCP_PROJECT_ID and GCP_PROJECT_NUMBER are not set, so nothing was deployed. infra/bootstrap/setup.sh prints their values."
+          echo "::notice title=Not deployed::$text"
+          echo "$text" >> "$GITHUB_STEP_SUMMARY"
+
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    # Google refuses to sign in any other branch.
+    if: vars.GCP_PROJECT_ID != '' && vars.GCP_PROJECT_NUMBER != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      REGISTRY: asia-northeast1-docker.pkg.dev
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_project_number: ${{ vars.GCP_PROJECT_NUMBER }}
+      TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: deploy@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+          token_format: access_token
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Build and push the image
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          docker login --username oauth2accesstoken --password-stdin "https://$REGISTRY" <<< "$TOKEN"
+          image="$REGISTRY/$PROJECT/service/site:$GITHUB_SHA"
+          docker build --provenance=false --tag "$image" .
+          docker push "$image"
+          echo "TF_VAR_image=$(docker inspect --format '{{index .RepoDigests 0}}' "$image")" >> "$GITHUB_ENV"
+      - run: terraform init -lockfile=readonly -backend-config="bucket=$PROJECT-tfstate"
+        working-directory: infra
+      - run: terraform apply -auto-approve -lock-timeout=60s
+        working-directory: infra
+      - name: Wait until the service has current data
+        # The scheduler calls once a minute, and /health answers 503 until the first good poll.
+        run: |
+          url="https://warning-guide-$NUMBER.asia-northeast1.run.app"
+          curl --fail --silent --show-error --retry 20 --retry-delay 15 --retry-all-errors \
+            --output /dev/null "$url/health"
+          echo "Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
