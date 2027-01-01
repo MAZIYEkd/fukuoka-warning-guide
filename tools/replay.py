@@ -2,6 +2,7 @@
 
     uv run python tools/replay.py fetch        # all of Japan, about 2,000 small files and 4 MB
     uv run python tools/replay.py compare
+    uv run python tools/replay.py compare --leave-out 50     # loses every 50th telegram
 
 The telegrams go through the parser and the engine of the service, but for every municipality in
 Japan, because one prefecture in one quiet week is a small sample. Two independent comparisons
@@ -10,6 +11,8 @@ follow:
 1. The final state against the data of JMA's warning page, fetched in the same minute.
 2. The state at the time of every aggregate telegram against that aggregate. This covers the
    whole week, not only its last minute.
+
+The third form is a check of the check: the differences have to show up.
 
 Only state that came from the telegrams themselves is compared. The aggregates are never used to
 fill gaps here, otherwise the second comparison would compare them with themselves.
@@ -77,7 +80,7 @@ def fetch(folder: Path, aggregate_every: int) -> None:
     print(f"{len(entries)} telegrams, {len(missing)} arrived during the download")
 
 
-def compare(folder: Path) -> None:
+def compare(folder: Path, leave_out: int) -> None:
     ids = json.loads((folder / "index.json").read_text())["ids"]
     telegrams: list[Telegram] = []
     aggregates: list[Telegram] = []
@@ -85,6 +88,8 @@ def compare(folder: Path) -> None:
         telegram = parse(telegram_id, (folder / "xml" / f"{telegram_id}.xml").read_bytes())
         (aggregates if telegram.type == AGGREGATE_TYPE else telegrams).append(telegram)
     telegrams.sort(key=lambda t: t.control_at)
+    if leave_out:
+        del telegrams[leave_out - 1 :: leave_out]
     aggregates.sort(key=lambda t: t.control_at)
     print(f"telegrams: {len(telegrams)}, by type {dict(Counter(t.type for t in telegrams))}")
     print(f"status and kind: {dict(Counter((t.status, t.info_type) for t in telegrams))}")
@@ -94,7 +99,7 @@ def compare(folder: Path) -> None:
     engine, state = Engine(offices), State.empty(offices)
 
     waiting = list(telegrams)
-    same = young = 0
+    same = same_in_force = young = 0
     different: list[tuple[str, str, str, str]] = []
     for aggregate in aggregates:
         while waiting and waiting[0].control_at <= aggregate.control_at:
@@ -110,6 +115,7 @@ def compare(folder: Path) -> None:
                 here = {kind.code for kind in entry.kinds}
                 if here == shown[family]:
                     same += 1
+                    same_in_force += bool(here)
                 elif entry.report_at > aggregate.report_at - AGGREGATE_GRACE:
                     young += 1
                     age = aggregate.report_at - entry.report_at
@@ -117,7 +123,8 @@ def compare(folder: Path) -> None:
                 else:
                     different.append((aggregate.id, code, family, entry.source))
     print(f"\n{len(aggregates)} aggregates, {same + young + len(different)} comparisons")
-    print(f"  same {same}, different but issued less than {AGGREGATE_GRACE} before: {young}")
+    print(f"  same {same}, of which {same_in_force} with something in force")
+    print(f"  different but issued less than {AGGREGATE_GRACE} before the aggregate: {young}")
     print(f"  minutes between telegram and aggregate for those: {dict(sorted(lag.items()))}")
     print(f"  different: {len(different)}")
     for row in different[:20]:
@@ -167,11 +174,12 @@ def main() -> None:
     parser.add_argument("command", choices=("fetch", "compare"))
     parser.add_argument("--folder", type=Path, default=Path("replay-data"))
     parser.add_argument("--aggregate-every", type=int, default=6)
+    parser.add_argument("--leave-out", type=int, default=0, metavar="N")
     arguments = parser.parse_args()
     if arguments.command == "fetch":
         fetch(arguments.folder, arguments.aggregate_every)
     else:
-        compare(arguments.folder)
+        compare(arguments.folder, arguments.leave_out)
 
 
 if __name__ == "__main__":
