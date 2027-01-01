@@ -1,0 +1,850 @@
+[
+ {
+  "reportDatetime": "2026-12-07T02:06:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "code": "10",
+       "status": "解除"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "reportDatetime": "2026-12-08T04:11:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "code": "29",
+       "status": "解除"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "reportDatetime": "2027-01-01T11:49:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "警報から注意報",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "陸上",
+            "code": "20"
+           },
+           {
+            "areaName": "響灘",
+            "code": "20"
+           },
+           {
+            "areaName": "瀬戸内側の海上",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "警報から注意報",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "陸上",
+            "code": "20"
+           },
+           {
+            "areaName": "玄界灘",
+            "code": "20"
+           },
+           {
+            "areaName": "沖ノ島周辺",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "海上",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "海上",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "code": "13",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "風危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "風"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "reportDatetime": "2026-12-31T18:46:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "code": "16",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "波危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "響灘",
+            "code": "20"
+           },
+           {
+            "areaName": "瀬戸内側",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "波"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "code": "16",
+       "status": "継続",
+       "properties": [
+        {
+         "type": "波危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "areaName": "玄界灘",
+            "code": "20"
+           },
+           {
+            "areaName": "沖ノ島周辺",
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "波"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "code": "16",
+       "status": "発表",
+       "properties": [
+        {
+         "type": "波危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "波"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "code": "16",
+       "status": "発表",
+       "properties": [
+        {
+         "type": "波危険度",
+         "significancyPart": {
+          "locals": [
+           {
+            "code": "20"
+           }
+          ]
+         }
+        },
+        {
+         "type": "波"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "reportDatetime": "2026-12-27T15:42:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "status": "発表警報・注意報はなし"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "code": "12",
+       "status": "解除"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "reportDatetime": "2026-12-29T03:20:00+09:00",
+  "publishingOffice": "福岡管区気象台",
+  "warning": {
+   "class20Items": [
+    {
+     "areaCode": "4010000",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4013000",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020200",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020300",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020400",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020500",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020600",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4020700",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4022100",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4034400",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4040100",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    },
+    {
+     "areaCode": "4060200",
+     "kinds": [
+      {
+       "code": "14",
+       "status": "解除"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]
