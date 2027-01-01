@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ t.html_lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}{{ t.plain("ui/site") }}</title>
+<meta name="description" content="{{ t.plain("ui/tagline") }}">
+{% if replay %}
+<meta name="robots" content="noindex">
+{% endif %}
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+{% for code, other in languages.items() if code != "easy" %}
+<link rel="alternate" hreflang="{{ other.html_lang }}" href="{{ base }}/{{ code }}/{{ rest }}">
+{% endfor %}
+{% block head %}{% endblock %}
+<style>{{ style }}</style>
+</head>
+<body class="lang-{{ t.language }}">
+{% if replay %}
+<p class="replay">{{ t("ui/replay", source=replay[t.language]) }}</p>
+{% endif %}
+<header>
+<p class="site"><a href="/{{ t.language }}/">{{ t("ui/site") }}</a></p>
+<nav class="languages" aria-label="{{ t.plain("ui/nav_languages") }}">
+<ul>
+{% for code, other in languages.items() %}
+<li>{% if code == t.language %}<span aria-current="true" lang="{{ other.html_lang }}">{{ other("ui/language") }}</span>{% else %}<a href="/{{ code }}/{{ rest }}" lang="{{ other.html_lang }}">{{ other("ui/language") }}</a>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
+</header>
+<main>
+{% if freshness.problem %}
+<section class="stale" role="alert">
+<h2>{{ t("ui/stale_heading") }}</h2>
+{% if freshness.problem == "no_data" %}
+<p>{{ t("ui/stale_no_data") }}</p>
+{% else %}
+<p>{{ t("ui/stale_" ~ freshness.problem.value, time=t.time(freshness.checked_at, now)) }}</p>
+{% endif %}
+<p><a href="{% block jma_link %}{{ t("links/prefecture") }}{% endblock %}">{{ t("ui/stale_link") }}</a></p>
+</section>
+{% endif %}
+<p id="open-long" class="stale" role="alert" data-after="{{ page_old_seconds }}" hidden>{{ t("ui/page_open_long") }}</p>
+{% block main %}{% endblock %}
+</main>
+<footer>
+<nav aria-label="{{ t.plain("ui/site") }}">
+<ul>
+<li><a href="/{{ t.language }}/">{{ t("ui/nav_home") }}</a></li>
+<li><a href="/{{ t.language }}/levels">{{ t("ui/nav_levels") }}</a></li>
+<li><a href="/{{ t.language }}/status">{{ t("ui/nav_status") }}</a></li>
+</ul>
+</nav>
+<p>{{ t("ui/footer_source") }} <a href="https://www.jma.go.jp/">https://www.jma.go.jp/</a></p>
+<p>{{ t("ui/footer_independent") }}</p>
+<p><a href="{{ source_url }}">{{ t("ui/footer_code") }}</a></p>
+</footer>
+<script>{{ script }}</script>
+</body>
+</html>

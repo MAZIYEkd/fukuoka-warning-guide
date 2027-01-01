@@ -1,0 +1,8 @@
+{# A filled mark is an alert level. An outlined mark is a warning outside the level system. #}
+{% macro mark(t, kind) %}
+{% if kind.level %}
+<span class="mark level-{{ kind.level }}">{{ t("ui/level_label", level=t.digit(kind.level)) }}</span>
+{%- else %}
+<span class="mark tier-{{ kind.tier.value }}">{{ t("tiers/" ~ kind.tier.value) }}</span>
+{%- endif %}
+{% endmacro %}

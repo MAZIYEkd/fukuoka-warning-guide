@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ t.plain("status/heading") }} | {% endblock %}
+{% block main %}
+<h1>{{ t("status/heading") }}</h1>
+<p>{{ t("status/intro") }}</p>
+{% if freshness.is_current %}
+<p class="summary">{{ t("status/state_ok") }}</p>
+{% endif %}
+<dl>
+{% if journal.last_ok_at %}
+<dt>{{ t("status/last_ok") }}</dt><dd>{{ t.html(t.time(journal.last_ok_at, now)) }}</dd>
+{% endif %}
+{% if state.aggregate_at %}
+<dt>{{ t("status/aggregate") }}</dt><dd>{{ t.html(t.time(state.aggregate_at, now)) }}</dd>
+{% endif %}
+</dl>
+
+<h2>{{ t("status/delay_heading") }}</h2>
+{% if delays %}
+<table class="figures">
+<thead><tr><td></td><th scope="col">{{ t("status/median") }}</th><th scope="col">{{ t("status/p90") }}</th><th scope="col">{{ t("status/maximum") }}</th></tr></thead>
+<tbody>
+{% for name, figures in delays.items() %}
+<tr><th scope="row">{{ t("status/delay_" ~ name) }}</th>
+{% for value in (figures.median, figures.p90, figures.maximum) %}<td>{{ t("status/seconds", value="{:,.0f}".format(value)) }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+<p>{{ t("status/delay_note", count=journal.delays | length) }}</p>
+{% else %}
+<p>{{ t("status/delay_none") }}</p>
+{% endif %}
+
+<h2>{{ t("status/check_heading") }}</h2>
+<p>{{ t("status/check_note") }}</p>
+{% if journal.check %}
+<p>{{ t("status/check_result", time=t.time(journal.check.at, now), compared=journal.check.compared, mismatches=journal.check.mismatches | length) }}{% if journal.check.unknown %}{{ t.gap }}{{ t("status/check_skipped", unknown=journal.check.unknown) }}{% endif %}</p>
+{% else %}
+<p>{{ t("status/check_none") }}</p>
+{% endif %}
+
+{% if journal.days %}
+<h2>{{ t("status/days_heading") }}</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="{{ t.plain("status/days_heading") }}">
+<table class="figures">
+<thead><tr>{% for name in ("day", "polls", "missed", "failed", "corrected", "mismatches") %}<th scope="col">{{ t("status/" ~ name) }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for day, counts in journal.days.items() | sort(reverse=true) %}
+<tr><th scope="row"><time datetime="{{ day }}">{{ day[5:] | replace("-", "/") }}</time></th><td>{{ counts.polls }}</td><td>{{ counts.missed }}</td><td>{{ counts.failed }}</td><td>{{ counts.corrected }}</td><td>{{ counts.mismatches }}/{{ counts.checks }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p>{{ t("status/days_note") }}</p>
+{% endif %}
+<p><a href="/api/v1/status">/api/v1/status</a></p>
+{% endblock %}

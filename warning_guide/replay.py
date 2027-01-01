@@ -38,8 +38,8 @@ class MemoryStore:
         self.state = change(self.state, self.journal)
 
 
-def load(folder: Path, at: datetime | None = None) -> tuple[MemoryStore, datetime, str]:
-    """The store, the time it stands for, and the notice for the pages."""
+def load(folder: Path, at: datetime | None = None) -> tuple[MemoryStore, datetime, dict[str, str]]:
+    """The store, the time it stands for, and a description for the pages in each language."""
     plan = json.loads((folder / "replay.json").read_text("utf-8"))
     at = at or datetime.fromisoformat(plan["at"])
     offices = municipalities.offices()

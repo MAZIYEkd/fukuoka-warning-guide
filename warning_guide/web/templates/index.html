@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "marks.html" import mark %}
+{% block main %}
+<h1>{{ t("ui/index_heading") }}</h1>
+<p>{{ t("ui/tagline") }}</p>
+{% if freshness.is_current %}
+<p class="checked">{{ t("ui/checked", time=t.time(freshness.checked_at, now)) }}</p>
+<p>{{ t("ui/index_marks") }}</p>
+{% endif %}
+<ul class="jump">
+{% for region in regions %}
+<li><a href="#r{{ region }}">{{ t("regions/" ~ region) }}</a></li>
+{% endfor %}
+</ul>
+{% for region, places in regions.items() %}
+<section>
+<h2 id="r{{ region }}">{{ t("regions/" ~ region) }}</h2>
+<ul class="places">
+{% for place, found in places %}
+<li><a href="/{{ t.language }}/{{ place.code }}"><span class="name">{{ t.html(t.city(place)) }}{% if t.language == "ja" %} <small>{{ place.kana }}</small>{% elif t.language != "easy" %} <small lang="ja">{{ place.ja }}</small>{% endif %}</span>
+{%- if freshness.is_current %}
+{% if found.items %}
+ {{ mark(t, found.items[0].kind) }}
+{%- elif not found.is_complete %}
+ <span class="mark unknown">?</span>
+{%- endif %}
+{% endif %}</a></li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+<p>{{ t("ui/index_note") }}</p>
+{% endblock %}

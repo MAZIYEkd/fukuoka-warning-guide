@@ -45,6 +45,11 @@ class Situation:
     floods_known_since: datetime | None
 
     @property
+    def is_complete(self) -> bool:
+        """Only then does an empty list mean that nothing is in force."""
+        return not self.unknown and self.floods_known
+
+    @property
     def level(self) -> int | None:
         """The highest alert level in force."""
         return max((i.kind.level for i in self.items if i.kind.level), default=None)

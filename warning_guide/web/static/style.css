@@ -1,0 +1,108 @@
+/* Level colours: the ones on JMA's own warning page. */
+:root{--l5:#0c000c;--l4:#a0a;--l3:#ff2800;--l2:#f2e700;--l1:#faf5c0;--ink:#1a1a1a;--line:#8c8c8c;--link:#0a3f8f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:0 1rem 2rem;max-width:44rem;background:#fff;color:var(--ink);font:1.0625rem/1.75 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;overflow-wrap:break-word}
+.lang-zh{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
+.lang-en{font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;line-height:1.6}
+.lang-easy{line-height:2.2}
+.lang-zh [lang=ja],.lang-en [lang=ja]{font-family:"Hiragino Sans","Yu Gothic Medium","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif}
+rt{font-size:.55em;line-height:1.1}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1{font-size:1.75rem;line-height:1.35;margin:1.5rem 0 .5rem}
+h2{font-size:1.25rem;line-height:1.5;margin:2rem 0 .5rem}
+h3{font-size:1.125rem;line-height:1.6;margin:0}
+.lang-easy h1,.lang-easy h2{line-height:1.9}
+.lang-easy h3{line-height:2.2}
+p{margin:.5rem 0}
+ul{margin:.5rem 0;padding-left:1.25rem}
+small{font-size:.8125rem;color:#4a4a4a}
+dl{margin:.5rem 0}
+dt{font-weight:bold;margin-top:.5rem}
+dd{margin:0}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5rem;border-bottom:4px solid var(--ink);padding:.75rem 0 .5rem}
+.site{margin:0;font-weight:bold;font-size:1.125rem}
+.site a{color:inherit;text-decoration:none}
+.languages ul{display:flex;flex-wrap:wrap;gap:0 1.25rem;list-style:none;margin:0;padding:0}
+.languages a,.languages span[aria-current]{display:inline-block;padding:.375rem 0}
+.languages span[aria-current]{font-weight:bold;border-bottom:3px solid}
+.languages,.languages ruby{font-size:.9375rem}
+
+.replay{margin:0 -1rem;padding:.5rem 1rem;background:#d9d9d9;border:2px dashed var(--ink);font-weight:bold}
+.stale{margin:1rem 0;padding:.75rem 1rem;border:5px solid #b3001b}
+.stale h2{margin:0;font-size:1.375rem;color:#b3001b}
+.stale a{font-weight:bold}
+[hidden]{display:none}
+.checked{color:#3d3d3d}
+.summary{font-size:1.25rem;font-weight:bold;margin:1rem 0}
+
+.now{margin:1rem 0;padding:0 1rem .75rem;border:3px solid var(--line)}
+.now h2{margin-top:1rem}
+.now .strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .875rem;margin:0 -1rem .5rem;padding:.5rem 1rem;font-size:1.375rem;line-height:1.5;font-weight:bold}
+.strip strong{font-size:1.625rem;white-space:nowrap}
+.strip-note{font-weight:bold}
+.frame-5{border-color:var(--l5)}.frame-4{border-color:var(--l4)}.frame-3{border-color:var(--l3)}.frame-2{border-color:#8a8400}.frame-1{border-color:var(--line)}
+.level-5{background:var(--l5);color:#fff}
+.level-4{background:var(--l4);color:#fff}
+.level-3{background:var(--l3);color:#fff}
+.level-2{background:var(--l2);color:#000}
+.level-1{background:var(--l1);color:#000}
+
+.mark{display:inline-block;padding:0 .5em;border:3px solid transparent;font-weight:bold;line-height:1.5;white-space:nowrap}
+.mark.level-3{font-size:1.1875rem}
+.mark.level-2{border-color:#8a8400}
+.tier-50{border-color:var(--l5)}.tier-40{border-color:var(--l4)}.tier-30{border-color:var(--l3)}.tier-20{border-color:#b8af00}
+.mark.unknown{border:3px dotted var(--ink)}
+
+.warnings{list-style:none;padding:0;border-top:1px solid var(--line)}
+.warnings>li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.warnings .mark{margin-right:.25rem}
+.original{margin:0;color:#3d3d3d}
+.origin{font-size:.9375rem;color:#3d3d3d}
+.origin a{margin-left:.5rem}
+.unclear{border-left:6px solid var(--ink);padding-left:1rem}
+.order{margin:2rem 0;padding:0 1rem .75rem;border:3px double var(--ink)}
+.order h2{margin-top:1rem}
+.no{font-size:1.375rem;margin-right:.25rem}
+.button{display:inline-block;padding:.5rem 1rem;border:2px solid var(--link);font-weight:bold}
+.links li,.jump li{padding:.25rem 0}
+
+.jump{display:flex;flex-wrap:wrap;gap:0 1.25rem;list-style:none;padding:0}
+.places{list-style:none;padding:0;border-top:1px solid var(--line)}
+.places a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:3rem;padding:.25rem;border-bottom:1px solid #c8c8c8;color:inherit;text-decoration:none}
+.places a:hover{background:#f0f0f0}
+.places .name{font-weight:bold}
+.places small{font-weight:normal;margin-left:.375rem}
+.places .mark{font-size:.9375rem;flex:none}
+.places .mark.level-3{font-size:1.1875rem}
+.kinds{list-style:none;padding:0}
+.kinds li{padding:.25rem 0}
+.kinds .mark{min-width:6em;text-align:center;margin-right:.5rem}
+.lang-en .kinds .mark{min-width:11em}
+
+table{border-collapse:collapse;width:100%;margin:.75rem 0;line-height:1.5}
+th,td{border:1px solid var(--line);padding:.375rem .5rem;text-align:left;vertical-align:top}
+thead th{background:#ededed}
+.figures td,.figures thead th+th{text-align:right}
+.figures td,.figures tbody th{white-space:nowrap}
+.figures thead th{font-size:.875rem}
+tbody th{font-weight:normal}
+.scroll{overflow-x:auto}
+@media (max-width:30rem){.figures th,.figures td{padding:.25rem;font-size:.8125rem}.figures thead th{font-size:.6875rem}}
+
+footer{margin-top:3rem;border-top:4px solid var(--ink);padding-top:.5rem;font-size:.9375rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.5rem;list-style:none;padding:0}
+footer li a{display:inline-block;padding:.375rem 0}
+
+@media (min-width:40rem){.places{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}}
+@media print{
+body{max-width:none;padding:0;font-size:10pt;line-height:1.55}
+h1{margin-top:.75rem}h2{margin-top:1.25rem}footer{margin-top:1rem}
+nav,.jump,script{display:none}
+.level-5,.level-4,.level-3,.level-2,.level-1{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mark{border-color:#000}
+.warnings>li,.now,.order{break-inside:avoid}
+.links a::after,.stale a::after,.button::after{content:" " attr(href);font-size:.8em;word-break:break-all}
+}
