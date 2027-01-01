@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+  <Control>
+    <Title>指定河川洪水予報</Title>
+    <DateTime>2025-05-14T00:40:00Z</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>福岡管区気象台</EditorialOffice>
+    <PublishingOffice>遠賀川河川事務所 福岡管区気象台</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>遠賀川上流部レベル２氾濫注意報</Title>
+    <ReportDateTime>2025-05-14T09:40:00+09:00</ReportDateTime>
+    <TargetDateTime>2025-05-14T09:40:00+09:00</TargetDateTime>
+    <EventID>890901000101</EventID>
+    <InfoType>発表</InfoType>
+    <Serial>1</Serial>
+    <InfoKind>指定河川洪水予報</InfoKind>
+    <InfoKindVersion>1.1_1</InfoKindVersion>
+    <Headline>
+      <Text>【警戒レベル２情報［洪水］】〔新規〕遠賀川上流部では、氾濫注意水位に到達し、今後、水位はさらに上昇する見込み</Text>
+      <Information type="指定河川洪水予報（予報区域）">
+        <Item>
+          <Kind>
+            <Name>レベル２氾濫注意報</Name>
+            <Code>20</Code>
+            <Condition>レベル２氾濫注意報（発表）</Condition>
+          </Kind>
+          <Areas codeType="指定河川洪水予報（予報区域）">
+            <Area>
+              <Name>遠賀川上流部</Name>
+              <Code>890901000101</Code>
+            </Area>
+          </Areas>
+        </Item>
+      </Information>
+      <Information type="指定河川洪水予報（河川）">
+        <Item>
+          <Kind>
+            <Name>レベル２氾濫注意報</Name>
+            <Code>20</Code>
+            <Condition>レベル２氾濫注意報（発表）</Condition>
+          </Kind>
+          <Areas codeType="河川">
+            <Area>
+              <Name>遠賀川</Name>
+              <Code>8909010001</Code>
+            </Area>
+            <Area>
+              <Name>穂波川</Name>
+              <Code>8909010155</Code>
+            </Area>
+          </Areas>
+        </Item>
+      </Information>
+      <Information type="指定河川洪水予報（府県予報区等）">
+        <Item>
+          <Kind>
+            <Name>レベル２氾濫注意報</Name>
+            <Code>20</Code>
+            <Condition>レベル２氾濫注意報（発表）</Condition>
+          </Kind>
+          <Areas codeType="気象情報／府県予報区・細分区域等">
+            <Area>
+              <Name>福岡県</Name>
+              <Code>400000</Code>
+            </Area>
+          </Areas>
+        </Item>
+      </Information>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+    <Warning type="指定河川洪水予報">
+      <Item>
+        <Kind>
+          <Property>
+            <Type>主文</Type>
+            <Text>【警戒レベル２】川島基準観測所（飯塚市）受け持ち区間　遠賀川の川島基準観測所（飯塚市）では、「氾濫注意水位」に到達し、今後、水位はさらに上昇する見込みです。洪水に関する情報に注意してください。</Text>
+          </Property>
+        </Kind>
+        <Areas codeType="河川">
+          <Area>
+            <Name>遠賀川</Name>
+            <Code>8909010001</Code>
+          </Area>
+        </Areas>
+        <Stations>
+          <Station>
+            <Name>川島</Name>
+            <Code type="水位観測所">89090100010100002</Code>
+            <Location>飯塚市</Location>
+          </Station>
+        </Stations>
+      </Item>
+      <Item>
+        <Kind>
+          <Property>
+            <Type>主文</Type>
+            <Text>【警戒レベル２】秋松橋基準観測所（飯塚市）受け持ち区間　穂波川の秋松橋基準観測所（飯塚市）では、「氾濫注意水位」に到達し、今後、水位はさらに上昇する見込みです。洪水に関する情報に注意してください。</Text>
+          </Property>
+        </Kind>
+        <Areas codeType="河川">
+          <Area>
+            <Name>穂波川</Name>
+            <Code>8909010155</Code>
+          </Area>
+        </Areas>
+        <Stations>
+          <Station>
+            <Name>秋松橋</Name>
+            <Code type="水位観測所">89090100010100007</Code>
+            <Location>飯塚市</Location>
+          </Station>
+        </Stations>
+      </Item>
+      <Item>
+        <Kind>
+          <Name>浸水想定地区</Name>
+          <Code>1</Code>
+          <Status>対象地域</Status>
+          <Property>
+            <Type>浸水想定地区</Type>
+            <Text>氾濫による浸水が想定される地区※</Text>
+          </Property>
+        </Kind>
+        <Areas>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>嘉麻市</City>
+            <CityCode>4022700</CityCode>
+            <SubCityList>井土 下ノ谷 下臼井西 下臼井東 下益 鴨生第一 鴨生町 京塚 五日町 光代 口春 三日町 山野第一 漆生中央 漆生南部 漆生本村 出川 上臼井下 上臼井東 上牛隈 上西郷 上町 新原 西岩崎 西郷 中益 中山田下 中山田上 辻中篭 貞月 東岩崎 飯田 樋渡 平第一 立石 六四田</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>飯塚市</City>
+            <CityCode>4020500</CityCode>
+            <SubCityList>頴田地区の河川沿いの一部 菰田地区の河川沿いの一部 幸袋地区の河川沿いの一部 二瀬地区の河川沿いの一部 飯塚地区の河川沿いの一部 飯塚東地区の河川沿いの一 立岩地区の河川沿いの一部 鯰田地区の河川沿いの一部</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>小竹町</City>
+            <CityCode>4040100</CityCode>
+            <SubCityList>栄町区 勝野１区、２区 小竹区 新山崎区 新多区 中央区 南良津区 兵丹区 峰畑区</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>直方市</City>
+            <CityCode>4020400</CityCode>
+            <SubCityList>-</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>宮若市</City>
+            <CityCode>4022600</CityCode>
+            <SubCityList>-</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>桂川町</City>
+            <CityCode>4042100</CityCode>
+            <SubCityList>-</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>秋松橋</Name>
+            <Code>89090100010100007</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>飯塚市</City>
+            <CityCode>4020500</CityCode>
+            <SubCityList>-</SubCityList>
+          </Area>
+          <Area codeType="水位観測所">
+            <Name>秋松橋</Name>
+            <Code>89090100010100007</Code>
+            <Prefecture>福岡県</Prefecture>
+            <PrefectureCode>40000</PrefectureCode>
+            <City>桂川町</City>
+            <CityCode>4042100</CityCode>
+            <SubCityList>-</SubCityList>
+          </Area>
+        </Areas>
+      </Item>
+    </Warning>
+    <OfficeInfo>
+      <Office type="水位関係">
+        <Name>遠賀川河川事務所</Name>
+        <Code>22806</Code>
+        <ContactInfo>国土交通省　遠賀川河川事務所　防災情報課 0949-22-1830</ContactInfo>
+        <URI>https://www.river.go.jp/</URI>
+      </Office>
+      <Office type="気象関係">
+        <Name>福岡管区気象台</Name>
+        <Code>47807</Code>
+        <ContactInfo>気象庁 福岡管区気象台 気象防災部予報課 092-725-3600</ContactInfo>
+        <URI>https://www.jma.go.jp/</URI>
+      </Office>
+    </OfficeInfo>
+    <AdditionalInfo>
+      <FloodForecastAddition>
+        <HydrometricStationPart>
+          <Area codeType="水位観測所">
+            <Name>川島</Name>
+            <Code>89090100010100002</Code>
+            <SubCityList>福岡県嘉麻市井土 福岡県嘉麻市下ノ谷 福岡県嘉麻市下臼井西 福岡県嘉麻市下臼井東 福岡県嘉麻市下益 福岡県嘉麻市鴨生第一 福岡県嘉麻市鴨生町 福岡県嘉麻市京塚 福岡県嘉麻市五日町 福岡県嘉麻市光代 福岡県嘉麻市口春 福岡県嘉麻市三日町 福岡県嘉麻市山野第一 福岡県嘉麻市漆生中央 福岡県嘉麻市漆生南部 福岡県嘉麻市漆生本村 福岡県嘉麻市出川 福岡県嘉麻市上臼井下 福岡県嘉麻市上臼井東 福岡県嘉麻市上牛隈 福岡県嘉麻市上西郷 福岡県嘉麻市上町 福岡県嘉麻市新原 福岡県嘉麻市西岩崎 福岡県嘉麻市西郷 福岡県嘉麻市中益 福岡県嘉麻市中山田下 福岡県嘉麻市中山田上 福岡県嘉麻市辻中篭 福岡県嘉麻市貞月 福岡県嘉麻市東岩崎 福岡県嘉麻市飯田 福岡県嘉麻市樋渡 福岡県嘉麻市平第一 福岡県嘉麻市立石 福岡県嘉麻市六四田 福岡県飯塚市頴田地区の河川沿いの一部 福岡県飯塚市菰田地区の河川沿いの一部 福岡県飯塚市幸袋地区の河川沿いの一部 福岡県飯塚市二瀬地区の河川沿いの一部 福岡県飯塚市飯塚地区の河川沿いの一部 福岡県飯塚市飯塚東地区の河川沿いの一 福岡県飯塚市立岩地区の河川沿いの一部 福岡県飯塚市鯰田地区の河川沿いの一部 福岡県鞍手郡小竹町栄町区 福岡県鞍手郡小竹町勝野１区、２区 福岡県鞍手郡小竹町小竹区 福岡県鞍手郡小竹町新山崎区 福岡県鞍手郡小竹町新多区 福岡県鞍手郡小竹町中央区 福岡県鞍手郡小竹町南良津区 福岡県鞍手郡小竹町兵丹区 福岡県鞍手郡小竹町峰畑区 福岡県直方市- 福岡県宮若市- 福岡県嘉穂郡桂川町-</SubCityList>
+            <Location>飯塚市</Location>
+          </Area>
+          <ChargeSection>遠賀川
+右岸：嘉麻市から飯塚市まで
+左岸：嘉麻市から飯塚市まで</ChargeSection>
+          <Criteria>
+            <jmx_eb:WaterLevel type="レベル１水防団待機水位" unit="m" condition="有効">2.30</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル２氾濫注意水位" unit="m" condition="有効">3.60</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル３避難判断水位" unit="m" condition="有効">4.70</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル４氾濫危険水位" unit="m" condition="有効">5.60</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル４計画高水位等" unit="m" condition="有効">6.52</jmx_eb:WaterLevel>
+          </Criteria>
+        </HydrometricStationPart>
+        <HydrometricStationPart>
+          <Area codeType="水位観測所">
+            <Name>秋松橋</Name>
+            <Code>89090100010100007</Code>
+            <SubCityList>福岡県飯塚市- 福岡県嘉穂郡桂川町-</SubCityList>
+            <Location>飯塚市</Location>
+          </Area>
+          <ChargeSection>穂波川
+右岸：嘉穂郡桂川町から遠賀川の合流点まで
+左岸：嘉穂郡桂川町から遠賀川の合流点まで</ChargeSection>
+          <Criteria>
+            <jmx_eb:WaterLevel type="レベル１水防団待機水位" unit="m" condition="有効">2.80</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル２氾濫注意水位" unit="m" condition="有効">3.70</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル３避難判断水位" unit="m" condition="有効">4.30</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル４氾濫危険水位" unit="m" condition="有効">4.90</jmx_eb:WaterLevel>
+            <jmx_eb:WaterLevel type="レベル４計画高水位等" unit="m" condition="有効">5.90</jmx_eb:WaterLevel>
+          </Criteria>
+        </HydrometricStationPart>
+      </FloodForecastAddition>
+    </AdditionalInfo>
+  </Body>
+</Report>

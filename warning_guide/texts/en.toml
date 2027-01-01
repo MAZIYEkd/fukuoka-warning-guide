@@ -1,0 +1,335 @@
+# Names follow JMA's English notation (english_info2026.pdf) and its multilingual glossary.
+# The sources of the explanations are listed in docs/texts.md.
+
+[ui]
+language = "English"
+site = "Fukuoka Warning Guide"
+tagline = "What the warnings of the Japan Meteorological Agency mean for each municipality, and how they differ from an evacuation instruction."
+nav_home = "Choose a municipality"
+nav_levels = "What the levels mean"
+nav_status = "Service status"
+nav_languages = "Language"
+replay = "This is a replay for testing. It does not show the present situation. (Replayed: {source})"
+
+index_heading = "Choose your municipality"
+index_marks = "The mark shows the most serious warning or advisory in force. Places without a mark have none. \"?\" means that some information is missing."
+index_note = "Warnings are issued for whole municipalities. Fukuoka City and Kitakyushu City each count as one area and are not divided into wards."
+checked = "Last checked with the Japan Meteorological Agency: {time}"
+time_note = "All times are Japan time."
+
+page_title = "Warnings and advisories for {city}"
+none_in_force = "No warnings or advisories are in force for {city} now."
+none_in_force_known = "As far as is known, no warnings or advisories are in force for {city} now. Some information is missing."
+count_one = "1 warning or advisory is in force for {city} now."
+count_many = "{count} warnings and advisories are in force for {city} now."
+level_label = "Level {level}"
+level_strip_note = "This is the action that goes with the Meteorological Agency's information. It is not an evacuation instruction."
+no_level_in_force = "Nothing with an alert level (heavy rain, landslide, storm surge, flood) is in force."
+no_level_note = "Warnings and advisories for storms, waves, snow, thunder and so on have no level number. Even if the colour is the same, they do not correspond to an evacuation level."
+
+do_heading = "What to do now"
+do_heading_none = "Before anything happens"
+do_none = "Look at the hazard map to see which disasters could reach the place where you are and where you would go."
+
+order_heading = "Is this an evacuation instruction?"
+order_no = "No."
+order_why = "Warnings and advisories come from the Japan Meteorological Agency and say how dangerous the situation is. Evacuation instructions and other evacuation information come from {city}."
+order_unknown = "This page cannot tell whether {city} has issued evacuation information. Check the website of {city}, television, radio or the outdoor loudspeakers."
+order_link = "Check evacuation information on the website of {city} (Japanese)"
+
+list_heading = "Warnings and advisories in force"
+about = "What it covers"
+advice = "Take care"
+issued = "Issued"
+expected = "Level {level} danger expected"
+source = "Original telegram (Japanese)"
+aggregate_basis = "Confirmed by the agency's aggregate telegram of {time}, which does not say when the warning was issued."
+lowered = "This replaces an earlier warning of greater danger."
+unknown_kind = "There is no explanation for this kind of information yet. Check it on the agency's page."
+river_name = "River: {river}"
+
+rivers_heading = "Flooding of large rivers"
+rivers_none = "No flood warnings or advisories are in force for rivers that concern {city} (everything issued since {since} was checked)."
+rivers_unknown = "It is not known at the moment whether flood warnings or advisories are in force for rivers that concern {city}."
+rivers_link = "River water levels (Ministry of Land, Infrastructure, Transport and Tourism)"
+
+unknown_heading = "Not known at the moment"
+unknown_no_data = "{families}: no telegram has been received yet."
+unknown_cancelled = "{families}: the last telegram was withdrawn, so the present situation is not clear."
+unknown_unreadable = "{families}: something new was issued, but this service could not read it."
+unknown_link = "Check on the agency's page"
+separator = ", "
+
+stale_heading = "This information is out of date"
+stale_no_data = "No information from the Japan Meteorological Agency has been received yet. This page cannot say what is in force now."
+stale_poll_old = "The last successful check with the Japan Meteorological Agency was at {time}. This page cannot say what is in force now."
+stale_source_old = "Nothing new has arrived from the Japan Meteorological Agency since {time}. This page cannot say what is in force now."
+stale_link = "See the present warnings on the agency's page"
+stale_list_heading = "In force at {time} (this may have changed since)"
+page_open_long = "This page was opened more than 5 minutes ago. Reload it to see the latest information."
+
+links_heading = "Where to check"
+link_jma = "Japan Meteorological Agency: warnings for {city}"
+link_risk = "Japan Meteorological Agency: real-time risk map (Kikikuru)"
+link_hazard_map = "Hazard map portal (Japanese)"
+link_pref = "Disaster website of Fukuoka Prefecture"
+link_feed = "Follow this municipality in a feed reader (Atom)"
+shelter_note = "This page does not know whether any shelter is open. Check what the municipality says."
+
+footer_source = "This service reposts warnings and advisories issued by the Japan Meteorological Agency, edited and with explanations added. Source: website of the Japan Meteorological Agency"
+footer_independent = "It is made by an individual and is not a website of the agency or of any municipality. It never issues warnings or forecasts of its own."
+footer_code = "Source code and sources of the explanations"
+
+feed_title = "Warnings and advisories for {city}"
+feed_none = "{city}: no warnings or advisories"
+feed_unknown = "{city}: some information is missing"
+feed_stale = "{city}: updates have stopped"
+
+[links]
+municipality = "https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code={code}&lang=en"
+prefecture = "https://www.jma.go.jp/bosai/warning/#area_type=offices&area_code=400000&lang=en"
+risk = "https://www.jma.go.jp/bosai/en_risk/"
+
+[status]
+heading = "Service status"
+intro = "These figures are computed from the record of every check and show whether the service works as it should."
+state_ok = "Updates are arriving normally."
+last_ok = "Last successful check"
+aggregate = "Last aggregate telegram"
+delay_heading = "Time from issue to this page"
+delay_note = "The last {count} telegrams. The issue time in a telegram has no seconds, so values can be up to 60 seconds off."
+delay_none = "Nothing recorded yet."
+delay_issue = "From the issue time in the telegram"
+delay_sent = "From the time the agency sent it"
+delay_listed = "Of which until it was listed in the agency's feed"
+median = "Median"
+p90 = "90% within"
+maximum = "Longest"
+seconds = "{value} s"
+check_heading = "Comparison with the agency's own page"
+check_note = "Every 10 minutes, all municipalities are compared with the data behind the agency's warning page. A difference counts only if it is still there a minute later."
+check_result = "{time}: {compared} municipalities compared, {mismatches} differences."
+check_skipped = "{unknown} more were not compared because some of their information is missing."
+check_none = "Not compared yet."
+days_heading = "Day by day"
+day = "Date"
+polls = "Checks"
+missed = "Skipped"
+failed = "Failed"
+corrected = "Corrected"
+mismatches = "Differ"
+days_note = "There is one check a minute. \"Skipped\" counts the minutes without one. \"Corrected\" counts entries that had to be taken over from the aggregate telegram. \"Differ\" shows how many of the comparisons with the agency's page did not match."
+
+[guide]
+heading = "The levels and the new names"
+intro = "Since 29 May 2026, the names of warnings for heavy rain, landslides, storm surges and river floods start with a level number. A higher number means greater danger."
+table_issued = "Issued by the Meteorological Agency"
+table_order = "Issued by the municipality"
+by_level_note = "What the agency issues and what the municipality issues are different things. When the agency issues a warning, the municipality does not necessarily issue evacuation information at the same time."
+none = "None"
+level_1 = "Probability of Warnings"
+level_1_action = "Be prepared and follow the forecasts"
+who_heading = "Who issues what"
+who = "A warning comes from the Meteorological Agency and says how dangerous the situation is. An evacuation instruction comes from the mayor of a municipality and tells residents to evacuate. The municipality decides on it by looking at the warnings, the river levels and other information. In many cases the warning therefore comes first."
+who_2 = "When a Level 3 or Level 4 warning is issued, look at the risk map (Kikikuru) and the river levels and decide for yourself whether to leave, even if there is no evacuation instruction. This is also what the agency asks people to do."
+where_heading = "Evacuating does not only mean going to a shelter"
+where = "If the way to a designated shelter is dangerous, moving to an upper floor of a solid building nearby, as far as possible from rivers and cliffs, is also evacuating."
+hazards_heading = "Four hazards"
+nolevel_heading = "Warnings without a level"
+names_heading = "Old and new names"
+names_note = "The old names were used until 28 May 2026. Some do not mean exactly the same, and the criteria have changed as well."
+names_old = "Old name"
+names_new = "New name"
+names_flood_note = "There are no flood warnings for municipalities any more. Large rivers have flood information of their own, and all other rivers are part of the heavy rain information."
+colours_note = ""
+
+[regions]
+400010 = "Fukuoka Region"
+400020 = "Kitakyushu Region"
+400030 = "Chikuho Region"
+400040 = "Chikugo Region"
+
+[families]
+rain = "heavy rain"
+landslide = "landslide"
+tide = "storm surge"
+wind = "storm and gale"
+wave = "high waves"
+snow = "heavy snow"
+other = "thunder, fog, dry air and other advisories"
+
+[tiers]
+50 = "Emergency Warning"
+40 = "Urgent Warning"
+30 = "Warning"
+20 = "Advisory"
+
+[hazards]
+rain = "Heavy rain"
+landslide = "Landslide"
+tide = "Storm surge"
+flood = "Flood"
+
+[evacuation]
+5 = "Emergency Safety Measures"
+4 = "Evacuation Instruction"
+3 = "Evacuation of the Elderly, Etc."
+2 = ""
+
+[names]
+level = "Level {level} {tier} ({hazard})"
+"wind.50" = "Storm Emergency Warning"
+"wind.30" = "Storm Warning"
+"wind.20" = "Gale Advisory"
+"wind_snow.50" = "Snowstorm Emergency Warning"
+"wind_snow.30" = "Snowstorm Warning"
+"wind_snow.20" = "Gale and Snow Advisory"
+"wave.50" = "High Wave Emergency Warning"
+"wave.30" = "High Wave Warning"
+"wave.20" = "High Wave Advisory"
+"snow.50" = "Heavy Snow Emergency Warning"
+"snow.30" = "Heavy Snow Warning"
+"snow.20" = "Heavy Snow Advisory"
+"thunder.20" = "Thunderstorm Advisory"
+"snow_melting.20" = "Snow Melting Advisory"
+"fog.20" = "Dense Fog Advisory"
+"dry.20" = "Dry Air Advisory"
+"avalanche.20" = "Avalanche Advisory"
+"cold.20" = "Low Temperature Advisory"
+"frost.20" = "Frost Advisory"
+"ice_accretion.20" = "Ice Accretion Advisory"
+"snow_accretion.20" = "Snow Accretion Advisory"
+
+[rivers]
+"遠賀川" = "Onga River"
+"彦山川" = "Hikosan River"
+"山国川" = "Yamakuni River"
+"筑後川" = "Chikugo River"
+"矢部川" = "Yabe River"
+"御笠川" = "Mikasa River"
+
+[river_parts]
+"上流部" = "{river}, upper reaches"
+"上中流部" = "{river}, upper and middle reaches"
+"中流部" = "{river}, middle reaches"
+"下流部" = "{river}, lower reaches"
+
+[levels.5]
+situation = "A disaster has already happened or is about to happen."
+official = "Life-threatening situation, ensure safety immediately!"
+action = [
+  "Your life may be in danger. Get to safety immediately.",
+  "Going to a shelter may be more dangerous than staying. Do the safest thing you can do right now: move as far as possible from rivers and cliffs, for example to an upper floor of a solid building nearby.",
+]
+order = "A Level 5 Emergency Warning helps the municipality decide whether to issue \"Alert Level 5, Emergency Safety Measures\". They are not the same thing."
+
+[levels.4]
+situation = "The risk of a disaster is high."
+official = "All residents should evacuate from affected areas"
+action = [
+  "In areas where a disaster is expected, such as near cliffs, along rivers and on low ground, this is the level at which everyone evacuates.",
+  "Check whether the municipality has issued an evacuation instruction. Even if it has not, look at the risk map (Kikikuru) and the river levels and decide for yourself whether to leave.",
+  "If the way to a shelter is dangerous, move to somewhere safer, such as an upper floor of a solid building nearby.",
+]
+order = "A Level 4 Urgent Warning helps the municipality decide whether to issue \"Alert Level 4, Evacuation Instruction\". They are not the same thing, and in many cases the warning comes first."
+
+[levels.3]
+situation = "A disaster may occur."
+official = "Elderly people and others who need more time should evacuate from affected areas"
+action = [
+  "In areas where a disaster is expected, this is the level at which elderly people, people with disabilities, those who help them and others who need more time evacuate.",
+  "Everyone else should put off everyday plans, get ready to leave, and leave early on their own judgement if it feels dangerous.",
+]
+order = "A Level 3 Warning helps the municipality decide whether to issue \"Alert Level 3, Evacuation of the Elderly, Etc.\". They are not the same thing."
+
+[levels.2]
+situation = "The weather is getting worse."
+official = "Confirm your evacuation actions"
+action = [
+  "Check on the hazard map whether the place where you are is in an area where a disaster is expected.",
+  "Decide where you would go, by which way, and when.",
+]
+order = "There is no evacuation information that goes with a Level 2 Advisory."
+
+[about]
+rain = "Flooding of low ground by rain, and flooding of rivers. Large rivers with a flood forecast are covered separately by the flood information."
+landslide = "Collapsing slopes and debris flows caused by rain."
+tide = "A typhoon or a low-pressure system raises the sea, and water floods low ground near the coast."
+flood = "Flooding of a large river that has a flood forecast. It is issued by the Meteorological Agency together with the national or prefectural government."
+
+[advice]
+rain = "Do not go to look at rivers or canals. Keep away from basements and from roads that are lower than their surroundings."
+landslide = "Landslides happen suddenly. Keep away from cliffs and streams. If you cannot go outside, move to an upstairs room on the side facing away from the slope."
+tide = "Once the wind is strong it becomes hard to leave. Keep away from the coast and river mouths, and act before the wind picks up."
+flood = "Do not go to look at the river or its bridges. When a river floods, the water can also reach low ground far from it."
+
+[timing]
+"landslide.40" = "It is issued when the Level 4 criteria are expected to be met within about 2 hours."
+"landslide.30" = "It is issued when the Level 4 criteria are expected to be met in about 3 to 6 hours."
+"tide.40" = "It is issued at the latest about 6 hours before the Level 4 criteria are expected to be met."
+"tide.30" = "It is issued at the latest about 12 hours before the Level 4 criteria are expected to be met."
+"tide.20" = "It is issued at the latest about 18 hours before the Level 4 criteria are expected to be met."
+
+[kinds."wind.50"]
+meaning = "Violent winds are expected from a typhoon or similar storm of a strength seen once in several decades."
+action = "Do not go outside. Stay in a solid building, away from the windows."
+[kinds."wind.30"]
+meaning = "Violent winds may cause a major disaster."
+action = "Do not go out unless you must. Stay indoors, away from the windows. Put away things that could blow away before the wind gets strong."
+[kinds."wind.20"]
+meaning = "Strong winds may cause a disaster."
+action = "Tie down things that could blow away or bring them inside. Outdoors, watch for flying objects, and take care not to fall with a bicycle or motorcycle."
+[kinds."wind_snow.50"]
+meaning = "Violent winds with snow are expected from a low-pressure system as strong as a typhoon seen once in several decades."
+action = "Do not go outside. The snow can take away all visibility, so that neither walking nor driving is possible."
+[kinds."wind_snow.30"]
+meaning = "Violent winds with snow may cause a major disaster. Blowing snow can take away visibility."
+action = "Do not go out unless you must, and avoid driving."
+[kinds."wind_snow.20"]
+meaning = "Strong winds with snow may cause a disaster. Blowing snow can make it hard to see."
+action = "Drive slowly and switch on your lights early. Bring things that could blow away inside."
+[kinds."wave.50"]
+meaning = "High waves are expected from a typhoon or similar storm of a strength seen once in several decades."
+action = "Keep away from the coast, sea walls and river mouths."
+[kinds."wave.30"]
+meaning = "High waves may cause a major disaster, such as accidents at sea or damage on the coast."
+action = "Keep away from the coast, sea walls and river mouths. Do not take boats out."
+[kinds."wave.20"]
+meaning = "High waves may cause a disaster."
+action = "Avoid fishing and walking by the sea. A large wave can come without warning."
+[kinds."snow.50"]
+meaning = "Snowfall of an amount seen once in several decades is expected."
+action = "Do not go out. Roads and railways may be closed for a long time, and cars may get stuck."
+[kinds."snow.30"]
+meaning = "Heavy snow may cause a major disaster, such as damage to houses and blocked traffic."
+action = "Do not go out unless you must. If you have to drive, use winter tyres or chains and check for closed roads before you leave."
+[kinds."snow.20"]
+meaning = "Heavy snow may cause problems such as disrupted traffic."
+action = "Watch out for icy roads and take care not to slip. Check whether trains and buses are late."
+[kinds."thunder.20"]
+meaning = "Lightning, sudden heavy rain, tornadoes or other gusts, and hail may cause damage."
+action = "When you hear thunder, go into a solid building or a car at once. Keep away from trees and utility poles."
+[kinds."snow_melting.20"]
+meaning = "Melting snow may cause landslides or flooding."
+action = "Keep away from snowy slopes and swollen rivers."
+[kinds."fog.20"]
+meaning = "Dense fog makes it hard to see and may disrupt traffic."
+action = "Drive slowly with fog lights or low beams on. Check whether boats and flights are running."
+[kinds."dry.20"]
+meaning = "The air is dry. Fires start and spread easily."
+action = "Be careful with fire, and do not burn anything outdoors."
+[kinds."avalanche.20"]
+meaning = "Snow on mountain slopes may slide down and hit people or buildings."
+action = "Keep away from steep slopes covered with snow."
+[kinds."cold.20"]
+meaning = "Low temperatures may damage crops and make water pipes freeze or burst."
+action = "Keep water pipes from freezing, for example by wrapping them in cloth."
+[kinds."frost.20"]
+meaning = "Frost in spring or autumn may damage crops and fruit."
+action = "Protect your crops."
+[kinds."ice_accretion.20"]
+meaning = "Water and spray may freeze on power lines and ships. Lines can break and ships can become unstable."
+action = "Watch for ice on boats, and keep away from broken power lines."
+[kinds."snow_accretion.20"]
+meaning = "Wet snow sticks to power lines and trees. Lines can break and trees can fall."
+action = "Be ready for a power cut, and keep away from broken power lines."

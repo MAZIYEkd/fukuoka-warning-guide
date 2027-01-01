@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" lang="ja">
+  <title>高頻度（随時）</title>
+  <subtitle>JMAXML publishing feed</subtitle>
+  <updated>2027-01-01T13:12:33+09:00</updated>
+  <id>https://www.data.jma.go.jp/developer/xml/feed/extra.xml#short_1798776753</id>
+  <link rel="related" href="https://www.jma.go.jp/"/>
+  <link rel="self" href="https://www.data.jma.go.jp/developer/xml/feed/extra.xml"/>
+  <link rel="hub" href="http://alert-hub.appspot.com/"/>
+  <rights type="html"><![CDATA[
+<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">利用規約</a>,
+<a href="https://www.jma.go.jp/jma/en/copyright.html">Terms of Use</a>
+]]></rights>
+  <entry>
+    <title>気象警報・注意報（Ｈ２７）</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101041213_0_VPWW54_020000.xml</id>
+    <updated>2027-01-01T04:12:11Z</updated>
+    <author>
+      <name>青森地方気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101041213_0_VPWW54_020000.xml"/>
+    <content type="text">【青森県気象警報・注意報】津軽では、高波に警戒してください。</content>
+  </entry>
+<entry>
+    <title>気象特別警報・警報・注意報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101041213_0_VPWW53_020000.xml</id>
+    <updated>2027-01-01T04:12:11Z</updated>
+    <author>
+      <name>青森地方気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101041213_0_VPWW53_020000.xml"/>
+    <content type="text">【青森県気象警報・注意報】津軽では、高波に警戒してください。</content>
+  </entry>
+<entry>
+    <title>気象警報・注意報（Ｒ０６）（波浪）</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101041206_0_VPWW59_020000.xml</id>
+    <updated>2027-01-01T04:12:05Z</updated>
+    <author>
+      <name>青森地方気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101041206_0_VPWW59_020000.xml"/>
+    <content type="text">【青森県波浪警報・注意報】津軽では、高波に警戒してください。</content>
+  </entry>
+<entry>
+    <title>府県気象解説情報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101030250_0_VPFJ51_400000.xml</id>
+    <updated>2027-01-01T03:02:49Z</updated>
+    <author>
+      <name>福岡管区気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101030250_0_VPFJ51_400000.xml"/>
+    <content type="text">【福岡県気象解説情報（暴風雪）】福岡地方と北九州地方の沿岸の海域では、雪を伴った暴風のおそれはなくなりました。</content>
+  </entry>
+<entry>
+    <title>府県気象情報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101030250_0_VPFJ50_400000.xml</id>
+    <updated>2027-01-01T03:02:49Z</updated>
+    <author>
+      <name>福岡管区気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101030250_0_VPFJ50_400000.xml"/>
+    <content type="text">【福岡県気象解説情報（暴風雪）】福岡地方と北九州地方の沿岸の海域では、雪を伴った暴風のおそれはなくなりました。</content>
+  </entry>
+<entry>
+    <title>気象特別警報・警報・注意報</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101025004_0_VPWW53_400000.xml</id>
+    <updated>2027-01-01T02:50:02Z</updated>
+    <author>
+      <name>福岡管区気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101025004_0_VPWW53_400000.xml"/>
+    <content type="text">【福岡県気象警報・注意報】福岡、北九州、筑後地方では、風雪に注意してください。福岡県では、高波に注意してください。</content>
+  </entry>
+<entry>
+    <title>気象警報・注意報（Ｈ２７）</title>
+    <id>https://www.data.jma.go.jp/developer/xml/data/20270101025003_0_VPWW54_400000.xml</id>
+    <updated>2027-01-01T02:50:02Z</updated>
+    <author>
+      <name>福岡管区気象台</name>
+    </author>
+    <link type="application/xml" href="https://www.data.jma.go.jp/developer/xml/data/20270101025003_0_VPWW54_400000.xml"/>
+    <content type="text">【福岡県気象警報・注意報】福岡、北九州、筑後地方では、風雪に注意してください。福岡県では、高波に注意してください。</content>
+  </entry>
+</feed>

@@ -1,0 +1,63 @@
+[project]
+name = "fukuoka-warning-guide"
+version = "0.1.0"
+description = "Explains the weather warnings in force for each municipality in Fukuoka Prefecture, in four languages"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "starlette>=1.11,<2",
+    "uvicorn>=0.58,<1",
+    "jinja2>=3.1.6,<4",
+    "httpx>=0.29,<1",
+    "msgspec>=0.20,<1",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-auth[requests]>=2.63,<3",
+    "google-cloud-firestore>=2.34,<3",
+    "google-cloud-storage>=3.18,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "mypy>=2.5",
+    "cryptography>=45",
+    "httpx2>=2.18.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "warning_guide"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+# The page texts are Japanese and Chinese, where full-width punctuation is correct.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S311"]
+"tools/*" = ["S310"]
+
+[tool.mypy]
+packages = ["warning_guide"]
+strict = true
+untyped_calls_exclude = ["google"]
+
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

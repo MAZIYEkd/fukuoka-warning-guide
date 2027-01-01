@@ -1,0 +1,542 @@
+{
+ "4013000": {
+  "ja": "福岡市",
+  "kana": "ふくおかし",
+  "en": "Fukuoka City",
+  "zh": "福冈市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.fukuoka.lg.jp/"
+ },
+ "4021700": {
+  "ja": "筑紫野市",
+  "kana": "ちくしのし",
+  "en": "Chikushino City",
+  "zh": "筑紫野市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.chikushino.fukuoka.jp/"
+ },
+ "4021800": {
+  "ja": "春日市",
+  "kana": "かすがし",
+  "en": "Kasuga City",
+  "zh": "春日市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.kasuga.fukuoka.jp/"
+ },
+ "4021900": {
+  "ja": "大野城市",
+  "kana": "おおのじょうし",
+  "en": "Onojo City",
+  "zh": "大野城市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.onojo.fukuoka.jp/"
+ },
+ "4022000": {
+  "ja": "宗像市",
+  "kana": "むなかたし",
+  "en": "Munakata City",
+  "zh": "宗像市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.munakata.lg.jp/"
+ },
+ "4022100": {
+  "ja": "太宰府市",
+  "kana": "だざいふし",
+  "en": "Dazaifu City",
+  "zh": "太宰府市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.dazaifu.lg.jp/"
+ },
+ "4022300": {
+  "ja": "古賀市",
+  "kana": "こがし",
+  "en": "Koga City",
+  "zh": "古贺市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.koga.fukuoka.jp/"
+ },
+ "4022400": {
+  "ja": "福津市",
+  "kana": "ふくつし",
+  "en": "Fukutsu City",
+  "zh": "福津市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.fukutsu.lg.jp/"
+ },
+ "4023000": {
+  "ja": "糸島市",
+  "kana": "いとしまし",
+  "en": "Itoshima City",
+  "zh": "丝岛市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.itoshima.lg.jp/"
+ },
+ "4023100": {
+  "ja": "那珂川市",
+  "kana": "なかがわし",
+  "en": "Nakagawa City",
+  "zh": "那珂川市",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.city.nakagawa.lg.jp/"
+ },
+ "4034100": {
+  "ja": "宇美町",
+  "kana": "うみまち",
+  "en": "Umi Town",
+  "zh": "宇美町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.umi.lg.jp/"
+ },
+ "4034200": {
+  "ja": "篠栗町",
+  "kana": "ささぐりまち",
+  "en": "Sasaguri Town",
+  "zh": "篠栗町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.sasaguri.fukuoka.jp/"
+ },
+ "4034300": {
+  "ja": "志免町",
+  "kana": "しめまち",
+  "en": "Shime Town",
+  "zh": "志免町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.shime.lg.jp/"
+ },
+ "4034400": {
+  "ja": "須恵町",
+  "kana": "すえまち",
+  "en": "Sue Town",
+  "zh": "须惠町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.sue.fukuoka.jp/"
+ },
+ "4034500": {
+  "ja": "新宮町",
+  "kana": "しんぐうまち",
+  "en": "Shingu Town",
+  "zh": "新宫町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.shingu.fukuoka.jp/"
+ },
+ "4034800": {
+  "ja": "久山町",
+  "kana": "ひさやままち",
+  "en": "Hisayama Town",
+  "zh": "久山町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.hisayama.fukuoka.jp/"
+ },
+ "4034900": {
+  "ja": "粕屋町",
+  "kana": "かすやまち",
+  "en": "Kasuya Town",
+  "zh": "粕屋町",
+  "region": "400010",
+  "office": "400000",
+  "site": "http://www.town.kasuya.fukuoka.jp/"
+ },
+ "4010000": {
+  "ja": "北九州市",
+  "kana": "きたきゅうしゅうし",
+  "en": "Kitakyushu City",
+  "zh": "北九州市",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.city.kitakyushu.lg.jp/"
+ },
+ "4021500": {
+  "ja": "中間市",
+  "kana": "なかまし",
+  "en": "Nakama City",
+  "zh": "中间市",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.city.nakama.lg.jp/"
+ },
+ "4038100": {
+  "ja": "芦屋町",
+  "kana": "あしやまち",
+  "en": "Ashiya Town",
+  "zh": "芦屋町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.ashiya.lg.jp/"
+ },
+ "4038200": {
+  "ja": "水巻町",
+  "kana": "みずまきまち",
+  "en": "Mizumaki Town",
+  "zh": "水卷町",
+  "region": "400020",
+  "office": "400000",
+  "site": "https://www.town.mizumaki.lg.jp/"
+ },
+ "4038300": {
+  "ja": "岡垣町",
+  "kana": "おかがきまち",
+  "en": "Okagaki Town",
+  "zh": "冈垣町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.okagaki.lg.jp/"
+ },
+ "4038400": {
+  "ja": "遠賀町",
+  "kana": "おんがちょう",
+  "en": "Onga Town",
+  "zh": "远贺町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.onga.lg.jp/"
+ },
+ "4021300": {
+  "ja": "行橋市",
+  "kana": "ゆくはしし",
+  "en": "Yukuhashi City",
+  "zh": "行桥市",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.city.yukuhashi.fukuoka.jp/"
+ },
+ "4021400": {
+  "ja": "豊前市",
+  "kana": "ぶぜんし",
+  "en": "Buzen City",
+  "zh": "丰前市",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.city.buzen.lg.jp/"
+ },
+ "4062100": {
+  "ja": "苅田町",
+  "kana": "かんだまち",
+  "en": "Kanda Town",
+  "zh": "苅田町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.kanda.lg.jp/"
+ },
+ "4062500": {
+  "ja": "みやこ町",
+  "kana": "みやこまち",
+  "en": "Miyako Town",
+  "zh": "京都町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.miyako.lg.jp/"
+ },
+ "4064200": {
+  "ja": "吉富町",
+  "kana": "よしとみまち",
+  "en": "Yoshitomi Town",
+  "zh": "吉富町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.yoshitomi.lg.jp/"
+ },
+ "4064600": {
+  "ja": "上毛町",
+  "kana": "こうげまち",
+  "en": "Koge Town",
+  "zh": "上毛町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.koge.lg.jp/"
+ },
+ "4064700": {
+  "ja": "築上町",
+  "kana": "ちくじょうまち",
+  "en": "Chikujo Town",
+  "zh": "筑上町",
+  "region": "400020",
+  "office": "400000",
+  "site": "http://www.town.chikujo.fukuoka.jp/"
+ },
+ "4020400": {
+  "ja": "直方市",
+  "kana": "のおがたし",
+  "en": "Nogata City",
+  "zh": "直方市",
+  "region": "400030",
+  "office": "400000",
+  "site": "https://www.city.nogata.fukuoka.jp/"
+ },
+ "4020500": {
+  "ja": "飯塚市",
+  "kana": "いいづかし",
+  "en": "Iizuka City",
+  "zh": "饭冢市",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.city.iizuka.lg.jp/"
+ },
+ "4020600": {
+  "ja": "田川市",
+  "kana": "たがわし",
+  "en": "Tagawa City",
+  "zh": "田川市",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.joho.tagawa.fukuoka.jp/"
+ },
+ "4022600": {
+  "ja": "宮若市",
+  "kana": "みやわかし",
+  "en": "Miyawaka City",
+  "zh": "宫若市",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.city.miyawaka.lg.jp/"
+ },
+ "4022700": {
+  "ja": "嘉麻市",
+  "kana": "かまし",
+  "en": "Kama City",
+  "zh": "嘉麻市",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.city.kama.lg.jp/"
+ },
+ "4040100": {
+  "ja": "小竹町",
+  "kana": "こたけまち",
+  "en": "Kotake Town",
+  "zh": "小竹町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://town.kotake.lg.jp/"
+ },
+ "4040200": {
+  "ja": "鞍手町",
+  "kana": "くらてまち",
+  "en": "Kurate Town",
+  "zh": "鞍手町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.kurate.lg.jp/"
+ },
+ "4042100": {
+  "ja": "桂川町",
+  "kana": "けいせんまち",
+  "en": "Keisen Town",
+  "zh": "桂川町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.keisen.fukuoka.jp/"
+ },
+ "4060100": {
+  "ja": "香春町",
+  "kana": "かわらまち",
+  "en": "Kawara Town",
+  "zh": "香春町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.kawara.fukuoka.jp/"
+ },
+ "4060200": {
+  "ja": "添田町",
+  "kana": "そえだまち",
+  "en": "Soeda Town",
+  "zh": "添田町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.soeda.fukuoka.jp/"
+ },
+ "4060400": {
+  "ja": "糸田町",
+  "kana": "いとだまち",
+  "en": "Itoda Town",
+  "zh": "糸田町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.itoda.lg.jp/"
+ },
+ "4060500": {
+  "ja": "川崎町",
+  "kana": "かわさきまち",
+  "en": "Kawasaki Town",
+  "zh": "川崎町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town-kawasaki.com/"
+ },
+ "4060800": {
+  "ja": "大任町",
+  "kana": "おおとうまち",
+  "en": "Oto Town",
+  "zh": "大任町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.oto.fukuoka.jp/"
+ },
+ "4060900": {
+  "ja": "赤村",
+  "kana": "あかむら",
+  "en": "Aka Village",
+  "zh": "赤村",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.akamura.net/"
+ },
+ "4061000": {
+  "ja": "福智町",
+  "kana": "ふくちまち",
+  "en": "Fukuchi Town",
+  "zh": "福智町",
+  "region": "400030",
+  "office": "400000",
+  "site": "http://www.town.fukuchi.lg.jp/"
+ },
+ "4020300": {
+  "ja": "久留米市",
+  "kana": "くるめし",
+  "en": "Kurume City",
+  "zh": "久留米市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.kurume.fukuoka.jp/"
+ },
+ "4021600": {
+  "ja": "小郡市",
+  "kana": "おごおりし",
+  "en": "Ogori City",
+  "zh": "小郡市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.ogori.fukuoka.jp/"
+ },
+ "4022500": {
+  "ja": "うきは市",
+  "kana": "うきはし",
+  "en": "Ukiha City",
+  "zh": "浮羽市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.ukiha.fukuoka.jp/"
+ },
+ "4022800": {
+  "ja": "朝倉市",
+  "kana": "あさくらし",
+  "en": "Asakura City",
+  "zh": "朝仓市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.asakura.lg.jp/"
+ },
+ "4044700": {
+  "ja": "筑前町",
+  "kana": "ちくぜんまち",
+  "en": "Chikuzen Town",
+  "zh": "筑前町",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.town.chikuzen.fukuoka.jp/"
+ },
+ "4044800": {
+  "ja": "東峰村",
+  "kana": "とうほうむら",
+  "en": "Toho Village",
+  "zh": "东峰村",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://vill.toho-info.com/"
+ },
+ "4050300": {
+  "ja": "大刀洗町",
+  "kana": "たちあらいまち",
+  "en": "Tachiarai Town",
+  "zh": "大刀洗町",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.town.tachiarai.fukuoka.jp/"
+ },
+ "4020200": {
+  "ja": "大牟田市",
+  "kana": "おおむたし",
+  "en": "Omuta City",
+  "zh": "大牟田市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.omuta.lg.jp/"
+ },
+ "4020700": {
+  "ja": "柳川市",
+  "kana": "やながわし",
+  "en": "Yanagawa City",
+  "zh": "柳川市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.yanagawa.fukuoka.jp/"
+ },
+ "4021000": {
+  "ja": "八女市",
+  "kana": "やめし",
+  "en": "Yame City",
+  "zh": "八女市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.yame.fukuoka.jp/"
+ },
+ "4021100": {
+  "ja": "筑後市",
+  "kana": "ちくごし",
+  "en": "Chikugo City",
+  "zh": "筑后市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.chikugo.lg.jp/"
+ },
+ "4021200": {
+  "ja": "大川市",
+  "kana": "おおかわし",
+  "en": "Okawa City",
+  "zh": "大川市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.okawa.lg.jp/"
+ },
+ "4022900": {
+  "ja": "みやま市",
+  "kana": "みやまし",
+  "en": "Miyama City",
+  "zh": "三山市",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.city.miyama.lg.jp/"
+ },
+ "4052200": {
+  "ja": "大木町",
+  "kana": "おおきまち",
+  "en": "Oki Town",
+  "zh": "大木町",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.town.ooki.lg.jp/"
+ },
+ "4054400": {
+  "ja": "広川町",
+  "kana": "ひろかわまち",
+  "en": "Hirokawa Town",
+  "zh": "广川町",
+  "region": "400040",
+  "office": "400000",
+  "site": "http://www.town.hirokawa.fukuoka.jp/"
+ }
+}

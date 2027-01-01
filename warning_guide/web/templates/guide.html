@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "marks.html" import mark %}
+{% block title %}{{ t.plain("guide/heading") }} | {% endblock %}
+{% block main %}
+<h1>{{ t("guide/heading") }}</h1>
+<p>{{ t("guide/intro") }}</p>
+{% for level in guide.LEVELS %}
+<section class="now frame-{{ level }}">
+<h2 class="strip level-{{ level }}"><strong>{{ t("ui/level_label", level=t.digit(level)) }}</strong> <span>{{ t("levels/" ~ level ~ "/official") }}</span></h2>
+<p>{{ t("levels/" ~ level ~ "/situation") }}</p>
+<dl>
+<dt>{{ t("guide/table_issued") }}</dt>
+<dd><ul>
+{% for hazard in guide.HAZARDS %}
+{% set kind = guide.level_kind(hazard, level) %}
+<li>{{ t.html(t.kind_name(kind)) }}{% if t.language in ("zh", "en") %} <small lang="ja">{{ kind.name }}</small>{% endif %}</li>
+{% endfor %}
+</ul></dd>
+<dt>{{ t("guide/table_order") }}</dt>
+<dd>{% if level > 2 %}{{ t("evacuation/" ~ level) }}{% if t.language in ("zh", "en") %} <small lang="ja">{{ languages["ja"].raw("evacuation/" ~ level) }}</small>{% endif %}{% else %}{{ t("guide/none") }}{% endif %}</dd>
+</dl>
+</section>
+{% endfor %}
+<section class="now frame-1">
+<h2 class="strip level-1"><strong>{{ t("ui/level_label", level=t.digit(1)) }}</strong> <span>{{ t("guide/level_1_action") }}</span></h2>
+<p>{{ t("guide/level_1") }}</p>
+</section>
+<p>{{ t("guide/by_level_note") }}</p>
+{% if t.raw("guide/colours_note") %}
+<p>{{ t("guide/colours_note") }}</p>
+{% endif %}
+
+<h2>{{ t("guide/who_heading") }}</h2>
+<p>{{ t("guide/who") }}</p>
+<p>{{ t("guide/who_2") }}</p>
+
+<h2>{{ t("guide/where_heading") }}</h2>
+<p>{{ t("guide/where") }}</p>
+
+<h2>{{ t("guide/hazards_heading") }}</h2>
+<dl>
+{% for hazard in guide.HAZARDS %}
+<dt>{{ t("hazards/" ~ hazard) }}</dt>
+<dd>{{ t("about/" ~ hazard) }}{{ t.gap }}{{ t("advice/" ~ hazard) }}</dd>
+{% endfor %}
+</dl>
+
+<h2>{{ t("guide/nolevel_heading") }}</h2>
+<p>{{ t("ui/no_level_note") }}</p>
+<ul class="kinds">
+{% for kind in guide.kinds_without_level() %}
+<li>{{ mark(t, kind) }} {{ t.html(t.kind_name(kind)) }}{% if t.language in ("zh", "en") %} <small lang="ja">{{ kind.name }}</small>{% endif %}</li>
+{% endfor %}
+</ul>
+
+<h2>{{ t("guide/names_heading") }}</h2>
+<p>{{ t("guide/names_note") }}</p>
+<table>
+<thead><tr><th scope="col">{{ t("guide/names_old") }}</th><th scope="col">{{ t("guide/names_new") }}</th></tr></thead>
+<tbody>
+{% for old, (hazard, level) in guide.RENAMED %}
+<tr><td lang="ja">{{ old }}</td><td>{{ t.html(t.kind_name(guide.level_kind(hazard, level))) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p>{{ t("guide/names_flood_note") }}</p>
+{% endblock %}

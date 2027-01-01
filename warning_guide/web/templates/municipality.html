@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "marks.html" import mark %}
+{% set city = t.city(place) %}
+{% set level = now_in_force.level %}
+{% block title %}{{ t.plain("ui/page_title", city=city) }} | {% endblock %}
+{% block head %}
+<link rel="alternate" type="application/atom+xml" href="/{{ t.language }}/{{ place.code }}/feed.xml" title="{{ t.plain("ui/feed_title", city=city) }}">
+{% endblock %}
+{% block jma_link %}{{ t("links/prefecture") if t.language == "zh" else t("links/municipality", code=place.code) }}{% endblock %}
+{% block main %}
+{% macro level_box() %}
+<section class="now frame-{{ level }}">
+<p class="strip level-{{ level }}"><strong>{{ t("ui/level_label", level=t.digit(level)) }}</strong> <span>{{ t("levels/" ~ level ~ "/official") }}</span></p>
+<p class="strip-note">{{ t("ui/level_strip_note") }}</p>
+{% if freshness.is_current %}
+<h2>{{ t("ui/do_heading") }}</h2>
+{% endif %}
+<p>{{ t("levels/" ~ level ~ "/situation") }}</p>
+{% for action in t.actions(level) %}
+<p>{{ action }}</p>
+{% endfor %}
+<p><a href="{{ t("links/risk") }}">{{ t("ui/link_risk") }}</a></p>
+</section>
+{% endmacro %}
+{% macro order() %}
+<section class="order">
+<h2>{{ t("ui/order_heading") }}</h2>
+<p><strong class="no">{{ t("ui/order_no") }}</strong> {{ t("ui/order_why", city=city) }}</p>
+{% if freshness.is_current and level and level > 2 %}
+<p>{{ t("levels/" ~ level ~ "/order") }}</p>
+{% endif %}
+<p>{{ t("ui/order_unknown", city=city) }}</p>
+<p><a class="button" href="{{ place.site }}">{{ t("ui/order_link", city=city) }}</a></p>
+<p><a href="/{{ t.language }}/levels">{{ t("ui/nav_levels") }}</a></p>
+</section>
+{% endmacro %}
+{# From Level 3 on, this is the question to answer before the details. #}
+{% set order_first = freshness.is_current and level and level > 2 %}
+<h1>{{ t("ui/page_title", city=city) }}</h1>
+
+{% if freshness.is_current %}
+<p class="checked">{{ t("ui/checked", time=t.time(freshness.checked_at, now)) }}</p>
+<p class="summary">
+{%- if not now_in_force.items %}{{ t("ui/none_in_force" if now_in_force.is_complete else "ui/none_in_force_known", city=city) }}
+{%- elif now_in_force.items | length == 1 %}{{ t("ui/count_one", city=city) }}
+{%- else %}{{ t("ui/count_many", city=city, count=now_in_force.items | length) }}
+{%- endif %}</p>
+
+{% if level %}
+{{ level_box() }}
+{% elif now_in_force.items and now_in_force.is_complete %}
+<p>{{ t("ui/no_level_in_force") }}</p>
+{% endif %}
+{% endif %}
+
+{% if order_first %}
+{{ order() }}
+{% endif %}
+
+{% if now_in_force.items and (freshness.is_current or freshness.checked_at) %}
+<section>
+<h2>{% if freshness.is_current %}{{ t("ui/list_heading") }}{% else %}{{ t("ui/stale_list_heading", time=t.time(freshness.checked_at, now)) }}{% endif %}</h2>
+{% if level and not freshness.is_current %}
+{{ level_box() }}
+{% endif %}
+<ul class="warnings">
+{% for item in now_in_force.items %}
+<li>
+<h3>{{ mark(t, item.kind) }} {{ t.html(t.kind_name(item.kind)) }}</h3>
+{% if t.language != "ja" and t.kind_name(item.kind) != item.kind.name %}
+<p class="original" lang="ja">{{ item.kind.name }}</p>
+{% endif %}
+{% if item.river %}
+<p>{{ t("ui/river_name", river=t.river(item.river)) }}{% if t.river(item.river) != item.river %} <span lang="ja">{{ item.river }}</span>{% endif %}</p>
+{% endif %}
+{% if item.is_lowered %}
+<p>{{ t("ui/lowered") }}</p>
+{% endif %}
+{% if not item.has_text %}
+<p>{{ t("ui/unknown_kind") }}</p>
+{% elif item.kind.level %}
+<dl>
+<dt>{{ t("ui/about") }}</dt><dd>{{ t("about/" ~ item.kind.hazard) }}{% if item.text_key in t.data["timing"] %}{{ t.gap }}{{ t("timing/" ~ item.text_key) }}{% endif %}</dd>
+<dt>{{ t("ui/advice") }}</dt><dd>{{ t("advice/" ~ item.kind.hazard) }}</dd>
+{% for expected in item.expected %}
+<dt>{{ t("ui/expected", level=t.digit(expected.level)) }}</dt><dd>{{ t.html(t.period(expected.start, expected.end, now)) }}</dd>
+{% endfor %}
+</dl>
+{% else %}
+<p>{{ t("kinds/" ~ item.text_key ~ "/meaning") }}</p>
+<p>{{ t("kinds/" ~ item.text_key ~ "/action") }}</p>
+{% endif %}
+<p class="origin">{% if item.issued_at %}{{ t("ui/issued") }}{{ ": " if t.language == "en" else "：" }}<time datetime="{{ item.issued_at.isoformat() }}">{{ t.html(t.time(item.issued_at, now)) }}</time>{% else %}{{ t("ui/aggregate_basis", time=t.time(item.confirmed_at, now)) }}{% endif %}
+{% if not replay %} <a href="https://www.data.jma.go.jp/developer/xml/data/{{ item.source }}.xml">{{ t("ui/source") }}</a>{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+{% if now_in_force.has_item_without_level %}
+<p>{{ t("ui/no_level_note") }}</p>
+{% endif %}
+</section>
+{% endif %}
+
+{% if freshness.is_current and now_in_force.unknown %}
+<section class="unclear">
+<h2>{{ t("ui/unknown_heading") }}</h2>
+{% for reason, families in now_in_force.unknown.items() %}
+{% set names = [] %}
+{% for family in families %}{% set _ = names.append(t.raw("families/" ~ family)) %}{% endfor %}
+<p>{{ t("ui/unknown_" ~ reason.value, families=names | join(t.raw("ui/separator"))) }}</p>
+{% endfor %}
+<p><a href="{{ t("links/municipality", code=place.code) }}">{{ t("ui/unknown_link") }}</a></p>
+</section>
+{% endif %}
+
+{% if not order_first %}
+{{ order() }}
+{% endif %}
+
+{% if freshness.is_current %}
+<section>
+<h2>{{ t("ui/rivers_heading") }}</h2>
+{% set rivers = now_in_force.items | selectattr("river") | list %}
+{% if rivers %}
+<ul>
+{% for item in rivers %}
+<li>{{ t("ui/river_name", river=t.river(item.river)) }} {{ mark(t, item.kind) }}</li>
+{% endfor %}
+</ul>
+{% elif now_in_force.floods_known %}
+<p>{{ t("ui/rivers_none", city=city, since=t.time(now_in_force.floods_known_since, now)) }}</p>
+{% else %}
+<p>{{ t("ui/rivers_unknown", city=city) }}</p>
+{% endif %}
+<p><a href="https://www.river.go.jp/">{{ t("ui/rivers_link") }}</a></p>
+</section>
+{% if not level %}
+<section>
+<h2>{{ t("ui/do_heading_none") }}</h2>
+<p>{{ t("ui/do_none") }}</p>
+</section>
+{% endif %}
+{% endif %}
+
+<section>
+<h2>{{ t("ui/links_heading") }}</h2>
+<ul class="links">
+<li><a href="{{ t("links/municipality", code=place.code) }}">{{ t("ui/link_jma", city=city) }}</a></li>
+<li><a href="{{ t("links/risk") }}">{{ t("ui/link_risk") }}</a></li>
+<li><a href="https://disaportal.gsi.go.jp/">{{ t("ui/link_hazard_map") }}</a></li>
+<li><a href="https://www.bousai.pref.fukuoka.jp/">{{ t("ui/link_pref") }}</a></li>
+<li><a href="/{{ t.language }}/{{ place.code }}/feed.xml">{{ t("ui/link_feed") }}</a></li>
+</ul>
+<p>{{ t("ui/shelter_note") }}</p>
+<p>{{ t("ui/index_note") }}</p>
+<p>{{ t("ui/time_note") }}</p>
+</section>
+{% endblock %}
